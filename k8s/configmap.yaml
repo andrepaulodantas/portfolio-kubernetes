@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kubepulse-config
+  namespace: kubepulse
+  labels:
+    app.kubernetes.io/name: kubepulse
+    app.kubernetes.io/component: api
+data:
+  CLUSTER_NAME: prod-east-1
+  CLUSTER_REGION: us-east-1
+  LOG_LEVEL: info
+  HPA_SYNC_INTERVAL_SECONDS: "15"
+  ROLLOUT_STRATEGY: RollingUpdate
+  CORS_ORIGINS: https://kubepulse.example.com

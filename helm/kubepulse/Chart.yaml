@@ -1,0 +1,17 @@
+apiVersion: v2
+name: kubepulse
+description: Kubernetes Cluster Topology, HPA Autoscaling, and Progressive Rollout Control Plane
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+home: https://github.com/andrepaulodantas/portfolio-kubernetes
+sources:
+  - https://github.com/andrepaulodantas/portfolio-kubernetes
+keywords:
+  - kubernetes
+  - hpa
+  - rollout
+  - topology
+maintainers:
+  - name: André Paulo Dantas de Araújo
+    email: andrepaulodantas@gmail.com

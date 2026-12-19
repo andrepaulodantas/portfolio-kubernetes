@@ -1,0 +1,25 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "kubepulse.name" . }}-api
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "kubepulse.api.labels" . | nindent 4 }}
+spec:
+  minAvailable: {{ .Values.api.pdb.minAvailable }}
+  selector:
+    matchLabels:
+      {{- include "kubepulse.api.selectorLabels" . | nindent 6 }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "kubepulse.name" . }}-console
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "kubepulse.console.labels" . | nindent 4 }}
+spec:
+  minAvailable: {{ .Values.console.pdb.minAvailable }}
+  selector:
+    matchLabels:
+      {{- include "kubepulse.console.selectorLabels" . | nindent 6 }}

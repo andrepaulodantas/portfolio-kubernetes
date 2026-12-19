@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubepulse-api
+  namespace: kubepulse
+  labels:
+    app.kubernetes.io/name: kubepulse
+    app.kubernetes.io/component: api
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: kubepulse
+    app.kubernetes.io/component: api
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubepulse-console
+  namespace: kubepulse
+  labels:
+    app.kubernetes.io/name: kubepulse
+    app.kubernetes.io/component: console
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: kubepulse
+    app.kubernetes.io/component: console
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http
+      protocol: TCP

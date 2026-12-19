@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "kubepulse.name" . }}-api
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "kubepulse.api.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector:
+    {{- include "kubepulse.api.selectorLabels" . | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ .Values.api.port }}
+      targetPort: http
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "kubepulse.name" . }}-console
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "kubepulse.console.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector:
+    {{- include "kubepulse.console.selectorLabels" . | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ .Values.console.port }}
+      targetPort: http
+      protocol: TCP

@@ -1,0 +1,29 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: kubepulse-api
+  namespace: kubepulse
+  labels:
+    app.kubernetes.io/name: kubepulse
+    app.kubernetes.io/component: api
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kubepulse
+      app.kubernetes.io/component: api
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: kubepulse-console
+  namespace: kubepulse
+  labels:
+    app.kubernetes.io/name: kubepulse
+    app.kubernetes.io/component: console
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kubepulse
+      app.kubernetes.io/component: console

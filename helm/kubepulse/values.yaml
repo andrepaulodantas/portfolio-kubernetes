@@ -1,0 +1,70 @@
+namespace: kubepulse
+
+image:
+  api:
+    repository: ghcr.io/andrepaulodantas/kubepulse-api
+    tag: "1.0.0"
+    pullPolicy: IfNotPresent
+  console:
+    repository: ghcr.io/andrepaulodantas/kubepulse-console
+    tag: "1.0.0"
+    pullPolicy: IfNotPresent
+
+api:
+  replicaCount: 3
+  port: 8000
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  hpa:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 80
+  pdb:
+    minAvailable: 2
+
+console:
+  replicaCount: 2
+  port: 3000
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 70
+  pdb:
+    minAvailable: 1
+
+ingress:
+  enabled: true
+  className: nginx
+  host: kubepulse.example.com
+  tlsSecretName: kubepulse-tls
+
+config:
+  clusterName: prod-east-1
+  clusterRegion: us-east-1
+  logLevel: info
+  hpaSyncIntervalSeconds: "15"
+  rolloutStrategy: RollingUpdate
+  corsOrigins: https://kubepulse.example.com
+
+networkPolicy:
+  enabled: true
+  ingressNamespace: ingress-nginx
+
+podSecurity:
+  runAsUser: 10001
+  runAsGroup: 10001
